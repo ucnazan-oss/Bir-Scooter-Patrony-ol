@@ -1,148 +1,96 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101820">
-<title>Bir Scooter Patronu Ol</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820"><title>Bir Scooter Patronu Ol</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#91a7a1;font-family:Inter,system-ui,Arial;color:#fff;touch-action:none}
-#game{position:fixed;inset:0}canvas{display:block}
-.panel{background:rgba(9,17,24,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);border-radius:14px;box-shadow:0 8px 30px #0003}
-#brand{position:absolute;top:12px;left:12px;padding:10px 14px;font-weight:900;letter-spacing:.4px;font-size:14px}
-#stats{position:absolute;top:12px;right:12px;padding:10px 13px;text-align:right;font-size:13px;line-height:1.6}
-#mission{position:absolute;top:86px;left:12px;width:min(270px,67vw);padding:12px;font-size:12px}
-#mission b{font-size:14px;display:block;margin-bottom:5px}
-#phone{position:absolute;right:12px;top:100px;padding:10px 12px;border-radius:12px;background:#f0a928;color:#17202a;font-weight:900;border:0}
-#speed{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:25px}
-#speed small{display:block;font-size:10px;font-weight:600;opacity:.75}
-#controls{position:absolute;inset:auto 0 16px 0;display:flex;justify-content:space-between;align-items:end;padding:0 16px;pointer-events:none}
-.group{display:flex;gap:10px;align-items:end;pointer-events:auto}
-.ctrl{width:68px;height:68px;border-radius:50%;border:1px solid #ffffff55;background:#101b27cc;color:white;font-weight:900;font-size:12px;touch-action:none;user-select:none}
-.ctrl.big{width:78px;height:78px;background:#167c58dd}.ctrl.brake{background:#b43c35dd}
-#steer{display:flex;gap:8px}
-#toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);padding:13px 18px;max-width:85vw;text-align:center;display:none;font-weight:700}
-#modal{position:absolute;inset:0;background:#061019bb;display:none;align-items:center;justify-content:center;padding:20px}
-#modal .box{width:min(360px,94vw);padding:20px}
-#modal h2{margin:0 0 8px;font-size:22px}
-#modal p{font-size:13px;line-height:1.5;color:#d5e0e6}
-.action{width:100%;padding:13px;border:0;border-radius:10px;background:#f0a928;color:#17202a;font-weight:900;margin-top:8px}
-#camera{position:absolute;left:12px;bottom:20px;width:62px;height:42px;border-radius:12px;border:1px solid #fff5;background:#101b27dd;color:white;font-weight:800}
-@media(min-width:800px){#controls{padding:0 34px}.ctrl{width:76px;height:76px}}
-</style>
-</head>
-<body>
+:root{--glass:rgba(8,17,24,.82);--line:#ffffff26;--gold:#f0b34d;--mint:#54d6a0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bb0b4;color:#fff;font-family:Inter,system-ui,Arial;touch-action:none}#game{position:fixed;inset:0}canvas{display:block}
+.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:15px;box-shadow:0 8px 28px #0004}
+#top{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}#brand{padding:10px 13px;font-size:12px;font-weight:950;letter-spacing:.7px}#stats{padding:8px 12px;text-align:right;font-size:12px;line-height:1.65}#stats b{color:#ffd27b}
+#mission{position:absolute;top:75px;left:10px;width:min(285px,70vw);padding:11px 13px;font-size:11px;line-height:1.4}#mission strong{display:block;font-size:13px;margin-bottom:4px;color:#ffd27b}
+#rightActions{position:absolute;right:10px;top:85px;display:grid;gap:7px}.mini{border:1px solid #ffffff35;border-radius:11px;background:#111e2bdc;color:white;padding:10px 12px;font-weight:850;font-size:11px}
+#speed{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);width:82px;height:82px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:950}#speed small{display:block;font-size:9px;letter-spacing:1px;color:#b7c5cb}
+#controls{position:absolute;inset:auto 0 12px;display:flex;justify-content:space-between;align-items:end;padding:0 12px;pointer-events:none}.group{display:flex;gap:8px;pointer-events:auto}.ctrl{width:62px;height:62px;border-radius:50%;border:1px solid #ffffff45;background:#111e2be8;color:white;font-weight:900;font-size:11px;touch-action:none;user-select:none}.ctrl:active,.mini:active{filter:brightness(1.4)}.gas{background:#167b59e8}.brake{background:#a33e38e8}
+#toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);padding:12px 17px;max-width:86vw;text-align:center;display:none;font-weight:800;font-size:13px}
+#modal{position:absolute;inset:0;background:#061019bb;display:none;align-items:center;justify-content:center;padding:18px}#modal .box{width:min(390px,94vw);padding:19px}#modal h2{margin:0 0 8px;font-size:21px}#modal p{font-size:13px;line-height:1.55;color:#d5e0e6;white-space:pre-line}.action{width:100%;padding:13px;border:0;border-radius:10px;background:var(--gold);color:#17202a;font-weight:950;margin-top:8px}
+#maptag{position:absolute;bottom:108px;left:12px;font-size:10px;padding:7px 10px}
+@media(min-width:850px){.ctrl{width:72px;height:72px}#controls{padding:0 28px}}
+</style></head><body>
 <div id="game"></div>
-<div id="brand" class="panel">BİR SCOOTER PATRONU OL</div>
-<div id="stats" class="panel">₺ <b id="money">350</b><br>Batarya <b id="battery">100%</b><br>⭐ <b id="rating">4.8</b></div>
-<div id="mission" class="panel"><b id="missionTitle">Kadıköy'de serbest sürüş</b><span id="missionText">Hamsi TAG'den yolculuk çağrısı bekleniyor. Şehrin tadını çıkar!</span></div>
-<button id="phone">HAMSI TAG</button>
+<div id="top"><div id="brand" class="panel">BİR SCOOTER PATRONU OL</div><div id="stats" class="panel">NAKİT <b>₺<span id="money">850</span></b><br>BATARYA <b id="battery">100%</b><br>İTİBAR <b id="rating">4.8</b></div></div>
+<div id="mission" class="panel"><strong id="missionTitle">KADIKÖY'DE SERBEST SÜRÜŞ</strong><span id="missionText">Hamsi TAG çağrısı al, yolcunu güvenle hedefine ulaştır.</span></div>
+<div id="rightActions"><button class="mini" id="phone">HAMSI TAG</button><button class="mini" id="garage">GARAJ</button><button class="mini" id="camera">KAMERA</button></div>
+<div id="maptag" class="panel">İSTANBUL • KADIKÖY</div>
 <div id="speed" class="panel"><div><span id="kmh">0</span><small>KM/SA</small></div></div>
-<button id="camera">KAMERA</button>
-<div id="controls">
- <div class="group" id="steer"><button class="ctrl" id="left">SOL</button><button class="ctrl" id="right">SAĞ</button></div>
- <div class="group"><button class="ctrl brake" id="brake">FREN</button><button class="ctrl big" id="gas">GAZ</button></div>
-</div>
+<div id="controls"><div class="group"><button class="ctrl" id="left">SOL</button><button class="ctrl" id="right">SAĞ</button></div><div class="group"><button class="ctrl brake" id="brake">FREN</button><button class="ctrl gas" id="gas">GAZ</button></div></div>
 <div id="toast" class="panel"></div>
-<div id="modal"><div class="box panel"><h2 id="modalTitle">HAMSI TAG</h2><p id="modalText"></p><button class="action" id="modalAction">ÇAĞRIYI KABUL ET</button><button class="action" id="closeModal" style="background:#344553;color:white">KAPAT</button></div></div>
+<div id="modal"><div class="box panel"><h2 id="modalTitle">HAMSI TAG</h2><p id="modalText"></p><button class="action" id="modalAction">KABUL ET</button><button class="action" id="closeModal" style="background:#344553;color:white">KAPAT</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-const root=document.querySelector('#game');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8c4);scene.fog=new THREE.Fog(0x9bb8c4,65,230);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdceeff,0x66705a,2));
-const sun=new THREE.DirectionalLight(0xffedcf,2.1);sun.position.set(-35,65,25);scene.add(sun);
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const roadMat=mat(0x343b42),sideMat=mat(0xb8b5a8),lineMat=mat(0xe5d8a8),grassMat=mat(0x64866a);
-function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
-box(500,.2,500,grassMat,0,-.22,0);
-box(18,.12,260,roadMat,0,-.08,0);
-box(260,.12,18,roadMat,0,-.08,0);
-for(let z=-120;z<=120;z+=10){box(.13,.025,4,lineMat,0,.0,z)}
-for(let x=-120;x<=120;x+=10){box(4,.025,.13,lineMat,x,.0,0)}
-// sidewalks
-for(const z of [-10,10])box(20,.2,2.2,sideMat,0,-.02,z);
-for(const x of [-10,10])box(2.2,.2,20,sideMat,x,-.02,0);
-// buildings in compact blocks
-const colors=[0xd1b79b,0xb7c3bd,0xd7d0bf,0xb0b7c8,0xc7a58f,0xe0d7c6];
-for(let x=-100;x<=100;x+=20)for(let z=-100;z<=100;z+=20){
- if(Math.abs(x)<17||Math.abs(z)<17)continue;
- const h=8+Math.random()*17,w=9+Math.random()*4,d=9+Math.random()*4;
- const b=box(w,h,d,mat(colors[Math.floor(Math.random()*colors.length)]),x,h/2-.1,z);
- box(w+.3,.35,d+.3,mat(0x554d48),x,h+.08,z);
- for(let yy=2;yy<h-1;yy+=3)for(let xx=-w/2+1;xx<w/2;xx+=2.5){
-   box(.85,1.15,.08,mat(0x567b8b),x+xx,yy,z+d/2+.045);
- }
+const $=s=>document.querySelector(s),root=$('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9db6c0);scene.fog=new THREE.Fog(0x9db6c0,85,290);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,650);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f2ff,0x65715d,2.15));const sun=new THREE.DirectionalLight(0xffe0b4,2.2);sun.position.set(-70,110,45);scene.add(sun);
+const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const M={asphalt:mat(0x343b40),side:mat(0xb8b3a7),line:mat(0xe8d9ad),grass:mat(0x617d61),white:mat(0xe9e6dc),black:mat(0x171c20),rubber:mat(0x101214),metal:mat(0xb8c4c7),glass:mat(0x64899a,.35),gold:mat(0xe8a83c),green:mat(0x287b50)};
+function box(w,h,d,m,x,y,z,p=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o}
+function cyl(rt,rb,h,m,x,y,z,p=scene,seg=12){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);p.add(o);return o}
+box(520,.3,520,M.grass,0,-.35,0);
+const roadW=18,block=38;
+for(let k=-5;k<=5;k++){let v=k*block;box(roadW,.12,520,M.asphalt,v,-.12,0);box(520,.12,roadW,M.asphalt,0,-.12,v);box(2,.18,520,M.side,v-10,-.02,0);box(2,.18,520,M.side,v+10,-.02,0);box(520,.18,2,M.side,0,-.02,v-10);box(520,.18,2,M.side,0,-.02,v+10);
+ for(let t=-245;t<250;t+=12){box(.13,.025,5,M.line,v,.0,t);box(5,.025,.13,M.line,t,.0,v)}}
+const palette=[0xcdb79e,0xb8c6c1,0xd9d1c0,0xaeb9c8,0xc7a38d,0xe0d8c8,0xb7b09f];
+const buildings=[];
+for(let x=-228;x<=228;x+=block)for(let z=-228;z<=228;z+=block){if(Math.abs(x%block)<11||Math.abs(z%block)<11)continue;
+ const w=14+Math.random()*7,d=14+Math.random()*7,h=10+Math.random()*24,c=palette[Math.floor(Math.random()*palette.length)];
+ const b=box(w,h,d,mat(c),x,h/2-.2,z);box(w+.4,.35,d+.4,mat(0x554d47),x,h+.02,z);buildings.push(b);
+ const floors=Math.floor(h/3);for(let f=0;f<floors;f++)for(let xx=-w/2+1.8;xx<w/2-1;xx+=3.2){box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z+d/2+.05);box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z-d/2-.05)}
 }
-// street trees
-for(let z=-110;z<=110;z+=14){if(Math.abs(z)<13)continue;for(const x of [-13,13]){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,2.5,6),mat(0x725039));trunk.position.set(x,1.1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.5,7,6),mat(0x3e704d));crown.position.set(x,3,z);scene.add(crown)}}
-// scooter model
+for(let k=-5;k<=5;k++)for(let t=-230;t<=230;t+=18){for(const s of [-1,1]){let x=k*block+s*12,z=t;if(Math.random()<.22)continue;cyl(.2,.28,2.6,mat(0x75543b),x,1.25,z);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.65,7,6),mat(0x3c704d));crown.position.set(x,3.1,z);scene.add(crown)}}
+function sign(text,x,z){const g=new THREE.Group();box(8,1.2,.25,mat(0x183c43),0,0,0,g);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const c=canvas.getContext('2d');c.fillStyle='#e8c37a';c.font='bold 48px Arial';c.textAlign='center';c.fillText(text,256,82);const tex=new THREE.CanvasTexture(canvas);const m=new THREE.Mesh(new THREE.PlaneGeometry(7.8,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true}));m.position.z=.14;g.add(m);g.position.set(x,7,z);scene.add(g)}
+sign('KADIKÖY ÇARŞI',-38,-19);sign('MODA SAHİLİ',76,57);sign('BAHariye',0,95);
 const scooter=new THREE.Group();scene.add(scooter);
-const fallbackScooter=new THREE.Group();scooter.add(fallbackScooter);
-const black=mat(0x171d23),blue=mat(0x1689a5),rubber=mat(0x101214),metal=mat(0xb8c2c8);
-function cyl(rad,len,m,x,y,z,rx=0){const o=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,12),m);o.position.set(x,y,z);o.rotation.x=rx;fallbackScooter.add(o);return o}
-cyl(.43,.18,rubber,0,.48,.65,Math.PI/2);cyl(.43,.18,rubber,0,.48,-.72,Math.PI/2);
-box(.42,.16,1.1,blue,0,.85,0,fallbackScooter);box(.12,.8,.13,metal,0,1.25,-.55,fallbackScooter);box(.9,.09,.12,black,0,1.68,-.55,fallbackScooter);box(.3,.45,.3,black,0,1.12,-.15,fallbackScooter);box(.5,.1,.1,mat(0xffdf8a),0,1.1,.58,fallbackScooter);
-const wheelFront=new THREE.Group();wheelFront.position.set(0,.48,.65);fallbackScooter.add(wheelFront);
-scooter.position.set(0,0,5);
-// CC0 detailed motor scooter model; procedural scooter remains as a fallback.
-const scooterLoader=new GLTFLoader();
-scooterLoader.load('https://tevy.dev/models/motor-scooter/v1/lod1.glb',gltf=>{
- const model=gltf.scene;
- model.updateMatrixWorld(true);
- const bounds=new THREE.Box3().setFromObject(model);
- const size=bounds.getSize(new THREE.Vector3());
- if(size.x>size.z)model.rotation.y=Math.PI/2;
- model.updateMatrixWorld(true);
- const dims=new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
- const length=Math.max(dims.x,dims.z);
- if(length>0)model.scale.setScalar(1.85/length);
- model.updateMatrixWorld(true);
- const finalBounds=new THREE.Box3().setFromObject(model);
- const center=finalBounds.getCenter(new THREE.Vector3());
- model.position.x-=center.x;
- model.position.z-=center.z;
- model.position.y-=finalBounds.min.y;
- scooter.remove(fallbackScooter);
- scooter.add(model);
- toast('Gerçekçi scooter modeli yüklendi.');
-},undefined,error=>console.warn('3D model load failed; fallback remains active.',error));
-let speed=0,heading=0,steer=0,throttle=false,braking=false,money=350,battery=100,rating=4.8,missionState='idle',target=null,pickup=null,firstPerson=false,rideTime=0;
-const ui={money:document.querySelector('#money'),battery:document.querySelector('#battery'),rating:document.querySelector('#rating'),kmh:document.querySelector('#kmh'),missionTitle:document.querySelector('#missionTitle'),missionText:document.querySelector('#missionText')};
-function marker(pos,color){const g=new THREE.Group();const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,16),mat(color));base.position.y=.08;g.add(base);const beam=new THREE.Mesh(new THREE.ConeGeometry(.42,1.3,12),mat(color));beam.position.y=.85;g.add(beam);g.position.copy(pos);scene.add(g);return g}
-function randomPoint(){const side=Math.random()<.5?-1:1;return new THREE.Vector3((Math.random()-.5)*120,0,side*(20+Math.random()*70))}
-function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2300)}
-const modal=document.querySelector('#modal');let fare=0;
-function callRide(){if(missionState!=='idle'){toast('Önce mevcut yolculuğu tamamla.');return}pickup=randomPoint();target=randomPoint();fare=Math.round(70+pickup.distanceTo(target)*1.5);const p=modal.querySelector('#modalText');p.textContent='Yeni Hamsi TAG çağrısı! Yolcu Kadıköy sokaklarında bekliyor. Tahmini ücret: ₺'+fare+'. Önce yolcuyu al, sonra varış noktasına git.';document.querySelector('#modalTitle').textContent='YENİ YOLCULUK';document.querySelector('#modalAction').textContent='ÇAĞRIYI KABUL ET';modal.style.display='flex';}
-document.querySelector('#phone').onclick=callRide;
-document.querySelector('#modalAction').onclick=()=>{modal.style.display='none';if(missionState==='idle'){missionState='pickup';targetMarker=marker(pickup,0xffc342);ui.missionTitle.textContent='Yolcuyu al';ui.missionText.textContent='Sarı işarete git. Yaklaşınca yolcuya ulaşacaksın.';toast('Hamsi TAG çağrısı kabul edildi.')}};
-document.querySelector('#closeModal').onclick=()=>modal.style.display='none';
-let targetMarker=null;
-function bindHold(id,fn,off){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn();el.setPointerCapture(e.pointerId)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{off()})}
-bindHold('gas',()=>throttle=true,()=>throttle=false);bindHold('brake',()=>braking=true,()=>braking=false);
-bindHold('left',()=>steer=-1,()=>{if(steer===-1)steer=0});bindHold('right',()=>steer=1,()=>{if(steer===1)steer=0});
-document.querySelector('#camera').onclick=()=>{firstPerson=!firstPerson;toast(firstPerson?'Birinci şahıs kamera':'Üçüncü şahıs kamera')};
-function finishRide(){if(targetMarker)scene.remove(targetMarker);targetMarker=null;money+=fare;battery=Math.max(0,battery-7);rating=Math.min(5,rating+.02);missionState='idle';ui.missionTitle.textContent='Yolculuk tamamlandı';ui.missionText.textContent='₺'+fare+' kazandın. Yeni çağrı bekleniyor.';toast('Yolculuk tamamlandı! +₺'+fare);setTimeout(()=>{if(missionState==='idle')ui.missionTitle.textContent='Kadıköy’de serbest sürüş'},2600)}
-// decorative traffic vehicles
-const cars=[];for(let i=0;i<9;i++){const car=new THREE.Group();box(1.6,.7,3,mat([0x9b342e,0x315d83,0xd6d0c1,0x33383e][i%4]),0,.55,0,car);box(1.25,.55,1.4,mat(0x8fb0bd),0,1,0,car);car.position.set(i%2?4:-4,0,-100+i*24);scene.add(car);cars.push(car)}
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
- const accel=throttle&&battery>0?13:0;speed+=accel*dt;speed-= (braking?25:3.2)*dt;speed=Math.max(0,Math.min(speed,18));
- heading+=steer*speed*.018*dt*60;scooter.rotation.y=heading;scooter.position.x+=Math.sin(heading)*speed*dt;scooter.position.z+=Math.cos(heading)*speed*dt;
- scooter.position.x=THREE.MathUtils.clamp(scooter.position.x,-125,125);scooter.position.z=THREE.MathUtils.clamp(scooter.position.z,-125,125);
- battery=Math.max(0,battery-speed*dt*.008);
+const body=new THREE.Group();scooter.add(body);
+function wheel(z){const w=new THREE.Mesh(new THREE.TorusGeometry(.43,.13,9,18),M.rubber);w.rotation.y=Math.PI/2;w.position.set(0,.48,z);body.add(w);cyl(.22,.22,.2,M.metal,0,.48,z,body);return w}
+wheel(-.78);wheel(.72);
+box(.46,.17,1.15,mat(0x147f9c),0,.86,-.02,body);box(.32,.52,.35,M.black,0,1.12,-.18,body);box(.32,.55,.14,M.black,0,1.35,-.62,body);box(.9,.09,.12,M.metal,0,1.68,-.62,body);box(.38,.13,.16,mat(0xffe1a0),0,1.05,.55,body);box(.4,.13,.55,mat(0x252a30),0,1.18,-.12,body);box(.1,.48,.1,M.metal,0,1.12,.55,body);
+const rider=new THREE.Group();body.add(rider);cyl(.22,.22,.48,mat(0x263b4b),0,1.72,-.1,rider);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat(0x282c31));head.position.set(0,2.12,-.08);rider.add(head);
+scooter.position.set(0,0,4);
+const wheels=[];body.traverse(o=>{if(o.geometry&&o.geometry.type==='TorusGeometry')wheels.push(o)});
+let money=850,battery=100,rating=4.8,owned=0,mission='idle',pickup=null,destination=null,marker=null,fare=0,throttle=false,braking=false,steer=0,speed=0,heading=0,firstPerson=false,day=0,matchDay=false;
+try{const save=JSON.parse(localStorage.getItem('scooterBossSave')||'{}');money=save.money??money;battery=save.battery??battery;rating=save.rating??rating;owned=save.owned??0}catch(e){}
+function save(){try{localStorage.setItem('scooterBossSave',JSON.stringify({money,battery,rating,owned}))}catch(e){}}
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2300)}
+function point(){const streets=[-190,-152,-114,-76,-38,0,38,76,114,152,190];const v=streets[Math.floor(Math.random()*streets.length)];return Math.random()<.5?new THREE.Vector3(v,0,(Math.random()-.5)*360):new THREE.Vector3((Math.random()-.5)*360,0,v)}
+function makeMarker(pos,color){const g=new THREE.Group();cyl(.65,.65,.14,mat(color),0,.08,0,g);const cone=new THREE.Mesh(new THREE.ConeGeometry(.42,1.35,12),mat(color));cone.position.y=.85;g.add(cone);g.position.copy(pos);scene.add(g);return g}
+function updateUI(){$('#money').textContent=money;$('#battery').textContent=Math.round(battery)+'%';$('#rating').textContent=rating.toFixed(1);$('#kmh').textContent=Math.round(speed*3.6)}
+function openModal(title,text,action,fn){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalAction').textContent=action;$('#modalAction').onclick=()=>{ $('#modal').style.display='none';fn()};$('#modal').style.display='flex'}
+$('#closeModal').onclick=()=>$('#modal').style.display='none';
+function callRide(){if(mission!=='idle'){toast('Önce aktif yolculuğu tamamla.');return}pickup=point();destination=point();fare=Math.round(75+pickup.distanceTo(destination)*1.15);if(matchDay)fare=Math.round(fare*1.35);openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.\\nTahmini ücret: ₺'+fare+'\\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{mission='pickup';marker=makeMarker(pickup,0xffc342);$('#missionTitle').textContent='YOLCUYU AL';$('#missionText').textContent='Sarı işarete ulaş. Güvenli sürüş yap!';toast('Çağrı kabul edildi.')})}
+$('#phone').onclick=callRide;
+function garage(){openModal('SCOOTER GARAJI','Mevcut scooter: Şehir 125\\n1) Batarya yükseltmesi (+%25 kapasite) — ₺450\\n2) Motor yükseltmesi (daha hızlı ivmelenme) — ₺650\\n3) Bakım ve şarj — ₺90\\n\\nYükseltmeler kalıcı olarak kaydedilir.','BATARYA ₺450',()=>{if(owned===0&&money>=450){money-=450;owned=1;toast('Batarya yükseltmesi takıldı.')}else toast(owned?'Bu yükseltme zaten takılı.':'Yeterli paran yok.');save();updateUI();setTimeout(()=>openModal('GARAJ','Motor yükseltmesi — ₺650\\nBakım ve şarj — ₺90','MOTOR ₺650',()=>{if(owned<2&&money>=650){money-=650;owned=2;toast('Motor yükseltmesi takıldı.')}else toast('Yetersiz bakiye veya zaten yükseltildi.');save();updateUI();setTimeout(()=>openModal('GARAJ','Bakım ve şarj: ₺90. Batarya tamamen dolar.','BAKIM YAP',()=>{if(money>=90){money-=90;battery=100;toast('Scooter bakımdan geçti, batarya doldu.')}else toast('Yeterli paran yok.');save();updateUI()}),150),0)})}
+$('#garage').onclick=garage;
+$('#camera').onclick=()=>{firstPerson=!firstPerson;toast(firstPerson?'Birinci şahıs kamera':'Takip kamerası')};
+function bind(id,on,off){const e=$(id);e.addEventListener('pointerdown',v=>{v.preventDefault();on();e.setPointerCapture(v.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(k=>e.addEventListener(k,off))}
+bind('#gas',()=>throttle=true,()=>throttle=false);bind('#brake',()=>braking=true,()=>braking=false);bind('#left',()=>steer=-1,()=>{if(steer===-1)steer=0});bind('#right',()=>steer=1,()=>{if(steer===1)steer=0});
+const traffic=[];for(let i=0;i<18;i++){const car=new THREE.Group();const colors=[0x9b342e,0x315d83,0xd6d0c1,0x34383d,0x9d854c];box(1.7,.7,3,mat(colors[i%colors.length]),0,.65,0,car);box(1.35,.58,1.4,M.glass,0,1.2,-.05,car);car.position.set(i%2?9:-9,0,-210+i*24);scene.add(car);traffic.push(car)}
+const clock=new THREE.Clock();let elapsed=0;
+function finish(){if(marker)scene.remove(marker);marker=null;mission='idle';money+=fare;battery=Math.max(0,battery-8);rating=Math.min(5,rating+.03);$('#missionTitle').textContent='YOLCULUK TAMAMLANDI';$('#missionText').textContent='Yolcu güvenle ulaştı. ₺'+fare+' kazandın. Yeni çağrı alabilirsin.';toast('Yolculuk tamamlandı: +₺'+fare);save();setTimeout(()=>{if(mission==='idle'){$('#missionTitle').textContent='KADIKÖY SERBEST SÜRÜŞ';$('#missionText').textContent='Yeni Hamsi TAG çağrısı bekleniyor.'}},3500)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;day+=dt;
+ const max=(owned>=2?24:18);if(throttle&&battery>0)speed+=((owned>=2?17:12))*dt;else speed-=2.4*dt;if(braking)speed-=22*dt;speed=THREE.MathUtils.clamp(speed,0,max);
+ heading+=steer*speed*.0025*dt*60;scooter.rotation.y=heading;scooter.position.x+=Math.sin(heading)*speed*dt;scooter.position.z+=Math.cos(heading)*speed*dt;scooter.position.x=THREE.MathUtils.clamp(scooter.position.x,-240,240);scooter.position.z=THREE.MathUtils.clamp(scooter.position.z,-240,240);
+ body.rotation.z=-steer*Math.min(speed/20,.5)*.13;wheels.forEach(w=>w.rotation.x-=speed*dt*1.5);
+ battery=Math.max(0,battery-speed*dt*(owned>=1?.004:.006));if(battery===0&&speed>0)speed=Math.max(0,speed-8*dt);
  const forward=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading));
- if(firstPerson){camera.position.copy(scooter.position).add(new THREE.Vector3(0,1.45,0)).addScaledVector(forward,.35);camera.lookAt(camera.position.clone().addScaledVector(forward,8))}
- else{const desired=scooter.position.clone().add(new THREE.Vector3(-forward.x*7,4.2,-forward.z*7));camera.position.lerp(desired,.12);camera.lookAt(scooter.position.clone().add(new THREE.Vector3(0,1,0)))}
- if(targetMarker){targetMarker.rotation.y+=dt;const dist=scooter.position.distanceTo(targetMarker.position);if(dist<3.2){if(missionState==='pickup'){missionState='dropoff';scene.remove(targetMarker);targetMarker=marker(target,0x49d6a0);ui.missionTitle.textContent='Yolcuyu hedefe götür';ui.missionText.textContent='Yolcu scooterında. Yeşil işarete ilerle.';toast('Yolcu alındı! Şimdi hedefe git.')}else if(missionState==='dropoff')finishRide()}}
- cars.forEach((c,i)=>{c.position.z+=Math.sin(clock.elapsedTime*.4+i)*.018});
- ui.money.textContent=money;ui.battery.textContent=Math.round(battery)+'%';ui.rating.textContent=rating.toFixed(1);ui.kmh.textContent=Math.round(speed*3.6);
- renderer.render(scene,camera)}
-animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-toast('Sürüşe hazırsın! Gaz ve yön tuşlarını kullan.');
-</script>
-</body></html>
+ if(firstPerson){camera.position.copy(scooter.position).add(new THREE.Vector3(0,1.55,0)).addScaledVector(forward,.35);camera.lookAt(camera.position.clone().addScaledVector(forward,9))}
+ else{const desired=scooter.position.clone().add(new THREE.Vector3(-forward.x*8,4.7,-forward.z*8));camera.position.lerp(desired,.11);camera.lookAt(scooter.position.clone().add(new THREE.Vector3(0,1,0)))}
+ if(marker){marker.rotation.y+=dt*1.4;if(scooter.position.distanceTo(marker.position)<4){if(mission==='pickup'){scene.remove(marker);marker=makeMarker(destination,0x4cdda2);mission='dropoff';$('#missionTitle').textContent='YOLCUYU HEDEFE GÖTÜR';$('#missionText').textContent='Yolcu arkanda. Yeşil hedefe ilerle.';toast('Yolcu alındı! Hedefe doğru sür.')}else if(mission==='dropoff')finish()}}
+ traffic.forEach((c,i)=>{c.position.z+=Math.sin(elapsed*.5+i)*.012});
+ const daylight=.78+Math.sin(day*.025)*.17;scene.background.setRGB(.48*daylight,.65*daylight,.72*daylight);sun.intensity=1.7+daylight*.6;
+ if(day>100){day=0;matchDay=!matchDay;$('#maptag').textContent=matchDay?'MAÇ GÜNÜ • STADYUM HATTI':'İSTANBUL • KADIKÖY';if(matchDay)toast('Maç günü! Hamsi TAG ücretleri arttı.')}
+ updateUI();renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+updateUI();toast('Sürüşe hazırsın. Gaz ve yön tuşlarını kullan.');
+</script></body></html>
