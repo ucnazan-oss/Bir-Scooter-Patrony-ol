@@ -43,7 +43,7 @@ for(let k=-5;k<=5;k++){let v=k*block;box(roadW,.12,520,M.asphalt,v,-.12,0);box(5
  for(let t=-245;t<250;t+=12){box(.13,.025,5,M.line,v,.0,t);box(5,.025,.13,M.line,t,.0,v)}}
 const palette=[0xcdb79e,0xb8c6c1,0xd9d1c0,0xaeb9c8,0xc7a38d,0xe0d8c8,0xb7b09f];
 const buildings=[];
-for(let x=-228;x<=228;x+=block)for(let z=-228;z<=228;z+=block){if(Math.abs(x%block)<11||Math.abs(z%block)<11)continue;
+for(let x=-209;x<=209;x+=block)for(let z=-209;z<=209;z+=block){
  const w=14+Math.random()*7,d=14+Math.random()*7,h=10+Math.random()*24,c=palette[Math.floor(Math.random()*palette.length)];
  const b=box(w,h,d,mat(c),x,h/2-.2,z);box(w+.4,.35,d+.4,mat(0x554d47),x,h+.02,z);buildings.push(b);
  const floors=Math.floor(h/3);for(let f=0;f<floors;f++)for(let xx=-w/2+1.8;xx<w/2-1;xx+=3.2){box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z+d/2+.05);box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z-d/2-.05)}
