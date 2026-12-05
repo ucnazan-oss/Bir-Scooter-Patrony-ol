@@ -1,24 +1,32 @@
 # Bir Scooter Patronu Ol
 
-Android odaklı, Three.js tabanlı ilk oynanabilir 3D prototip.
+**Mobil tarayıcıda oynanabilir 3D scooter işletme prototipi.**
 
-## Şu an çalışan özellikler
-- 3D şehir blokları, yollar, kaldırımlar ve çevre
-- Scooter sürüşü: gaz, fren, sağ/sol yön
-- Birinci ve üçüncü şahıs kamera geçişi
-- Hız, batarya, para ve puan göstergeleri
-- Hamsi TAG çağrısı kabul etme
-- Yolcuyu alma ve hedefe götürme akışı
-- Yolculuk sonunda ücret kazanma
+## Oyunda bulunanlar
+- Three.js ile oluşturulmuş 3D şehir ve Kadıköy temalı sokak çevresi
+- Mobil dokunmatik gaz, fren ve yön kontrolleri
+- Takip kamerası ve birinci şahıs kamera
+- Hamsi TAG yolculuk çağrısı: yolcuyu al, hedefe bırak, ücret kazan
+- Para, batarya ve itibar göstergeleri
+- Garaj ekranı: batarya yükseltmesi, motor yükseltmesi, bakım ve şarj
+- Basit trafik araçları, çevre tabelaları ve değişen maç günü durumu
+- Oyun ilerlemesini cihazın tarayıcısında saklama
 
-## Çalıştırma
-Bu prototip Three.js modülünü jsDelivr üzerinden yükler; internet bağlantısı gerekir. GitHub deposunda **Settings → Pages** bölümünden yayınlama açılırsa tarayıcıdan oynanabilir. Depo şu anda private; Pages ayarı kullanıcı tarafından ayrıca açılmalıdır.
+## Oynama
+1. GitHub Pages yayını tamamlandığında şu adresi aç: https://ucnazan-oss.github.io/Bir-Scooter-Patrony-ol/
+2. İlk yüklemede internet bağlantısı gerekir; Three.js jsDelivr üzerinden yüklenir.
+3. Telefonu yatay kullanmak daha rahat kontrol sağlayabilir.
 
-Android APK değildir. Bu ilk sürüm, oynanışın temelini test etmek için tarayıcı prototipidir. Sonraki geliştirme aşamalarında gerçek scooter modelleri, animasyonlu yayalar, trafik yapay zekâsı, stadyum/maç günü taraftar görevleri, şarj istasyonları, kayıt sistemi ve Android paketleme eklenmelidir.
-
-## Mobil kontroller
-- SOL / SAĞ: yön
+## Kontroller
+- SOL / SAĞ: scooter yönü
 - GAZ: hızlan
 - FREN: yavaşla
-- KAMERA: birinci/üçüncü şahıs
-- HAMSI TAG: yeni yolculuk çağrısı
+- KAMERA: kamera açısını değiştir
+- HAMSI TAG: yolculuk çağrısı al
+- GARAJ: yükseltme, bakım ve şarj
+
+## Geliştirme durumu
+Bu, test edilebilir bir tarayıcı prototipidir; henüz tamamlanmış bir açık dünya oyunu veya Android APK değildir. Şehir, araç ve trafik şu anda büyük ölçüde prosedürel/geometrik öğelerle oluşturulmuştur. Gerçekçi lisanslı scooter varlığı, animasyonlu yayalar, gelişmiş trafik yapay zekâsı, gerçek stadyum görevleri, ses tasarımı ve Android paketleme sonraki geliştirme aşamalarıdır.
+
+## Yayınlama
+.github/workflows/pages.yml dosyası main dalına her gönderimde GitHub Pages dağıtımını başlatır. Gerekirse depo ayarlarında Settings → Pages → Build and deployment → Source: GitHub Actions seç.
