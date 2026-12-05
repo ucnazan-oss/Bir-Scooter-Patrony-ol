@@ -47,7 +47,7 @@ for(let x=-171;x<=171;x+=block)for(let z=-171;z<=171;z+=block){
  if(x>130&&z>130)continue;
  const w=12.5+Math.random()*3,d=12.5+Math.random()*3,h=10+Math.random()*24,c=palette[Math.floor(Math.random()*palette.length)];
  const b=box(w,h,d,mat(c),x,h/2-.2,z);box(w+.4,.35,d+.4,mat(0x554d47),x,h+.02,z);buildings.push(b);
- const floors=Math.floor(h/3);for(let f=0;f<floors;f++)for(let xx=-w/2+1.8;xx<w/2-1;xx+=3.2){box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z+d/2+.05);box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z-d/2-.05)}
+ const floors=Math.min(4,Math.floor(h/5));for(let f=0;f<floors;f++){box(w*.62,1.05,.08,M.glass,x,2.2+f*4,z+d/2+.05);box(w*.62,1.05,.08,M.glass,x,2.2+f*4,z-d/2-.05)}
 }
 for(let k=-5;k<=5;k++)for(let t=-230;t<=230;t+=18){for(const s of [-1,1]){let x=k*block+s*12,z=t;if(Math.random()<.22)continue;cyl(.2,.28,2.6,mat(0x75543b),x,1.25,z);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.65,7,6),mat(0x3c704d));crown.position.set(x,3.1,z);scene.add(crown)}}
 function sign(text,x,z){const g=new THREE.Group();box(8,1.2,.25,mat(0x183c43),0,0,0,g);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const c=canvas.getContext('2d');c.fillStyle='#e8c37a';c.font='bold 48px Arial';c.textAlign='center';c.fillText(text,256,82);const tex=new THREE.CanvasTexture(canvas);const m=new THREE.Mesh(new THREE.PlaneGeometry(7.8,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true}));m.position.z=.14;g.add(m);g.position.set(x,7,z);scene.add(g)}
@@ -142,7 +142,8 @@ const clock=new THREE.Clock();let elapsed=0;
 function finish(){if(marker)scene.remove(marker);marker=null;mission='idle';money+=fare;battery=Math.max(0,battery-8);rating=Math.min(5,rating+.03);$('#missionTitle').textContent='YOLCULUK TAMAMLANDI';$('#missionText').textContent='Yolcu güvenle ulaştı. ₺'+fare+' kazandın. Yeni çağrı alabilirsin.';toast('Yolculuk tamamlandı: +₺'+fare);save();setTimeout(()=>{if(mission==='idle'){$('#missionTitle').textContent='KADIKÖY SERBEST SÜRÜŞ';$('#missionText').textContent='Yeni Hamsi TAG çağrısı bekleniyor.'}},3500)}
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;day+=dt;
  const max=(owned>=2?24:18);if(throttle&&battery>0)speed+=((owned>=2?17:12))*dt;else speed-=2.4*dt;if(braking)speed-=22*dt;speed=THREE.MathUtils.clamp(speed,0,max);
- heading+=steer*speed*.0025*dt*60;scooter.rotation.y=heading;scooter.position.x+=Math.sin(heading)*speed*dt;scooter.position.z+=Math.cos(heading)*speed*dt;scooter.position.x=THREE.MathUtils.clamp(scooter.position.x,-240,240);scooter.position.z=THREE.MathUtils.clamp(scooter.position.z,-240,240);
+ const oldX=scooter.position.x,oldZ=scooter.position.z;heading+=steer*speed*.0025*dt*60;scooter.rotation.y=heading;scooter.position.x+=Math.sin(heading)*speed*dt;scooter.position.z+=Math.cos(heading)*speed*dt;scooter.position.x=THREE.MathUtils.clamp(scooter.position.x,-240,240);scooter.position.z=THREE.MathUtils.clamp(scooter.position.z,-240,240);
+ const hitBuilding=buildings.some(b=>Math.abs(scooter.position.x-b.position.x)<b.geometry.parameters.width/2+1.2&&Math.abs(scooter.position.z-b.position.z)<b.geometry.parameters.depth/2+1.2);if(hitBuilding){scooter.position.x=oldX;scooter.position.z=oldZ;speed=0;}
  body.rotation.z=-steer*Math.min(speed/20,.5)*.13;wheels.forEach(w=>w.rotation.x-=speed*dt*1.5);
  battery=Math.max(0,battery-speed*dt*(owned>=1?.004:.006));if(battery===0&&speed>0)speed=Math.max(0,speed-8*dt);
  const forward=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading));
