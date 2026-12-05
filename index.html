@@ -70,7 +70,20 @@ function openModal(title,text,action,fn){$('#modalTitle').textContent=title;$('#
 $('#closeModal').onclick=()=>$('#modal').style.display='none';
 function callRide(){if(mission!=='idle'){toast('Önce aktif yolculuğu tamamla.');return}pickup=point();destination=point();fare=Math.round(75+pickup.distanceTo(destination)*1.15);if(matchDay)fare=Math.round(fare*1.35);openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.\\nTahmini ücret: ₺'+fare+'\\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{mission='pickup';marker=makeMarker(pickup,0xffc342);$('#missionTitle').textContent='YOLCUYU AL';$('#missionText').textContent='Sarı işarete ulaş. Güvenli sürüş yap!';toast('Çağrı kabul edildi.')})}
 $('#phone').onclick=callRide;
-function garage(){openModal('SCOOTER GARAJI','Mevcut scooter: Şehir 125\\n1) Batarya yükseltmesi (+%25 kapasite) — ₺450\\n2) Motor yükseltmesi (daha hızlı ivmelenme) — ₺650\\n3) Bakım ve şarj — ₺90\\n\\nYükseltmeler kalıcı olarak kaydedilir.','BATARYA ₺450',()=>{if(owned===0&&money>=450){money-=450;owned=1;toast('Batarya yükseltmesi takıldı.')}else toast(owned?'Bu yükseltme zaten takılı.':'Yeterli paran yok.');save();updateUI();setTimeout(()=>openModal('GARAJ','Motor yükseltmesi — ₺650\\nBakım ve şarj — ₺90','MOTOR ₺650',()=>{if(owned<2&&money>=650){money-=650;owned=2;toast('Motor yükseltmesi takıldı.')}else toast('Yetersiz bakiye veya zaten yükseltildi.');save();updateUI();setTimeout(()=>openModal('GARAJ','Bakım ve şarj: ₺90. Batarya tamamen dolar.','BAKIM YAP',()=>{if(money>=90){money-=90;battery=100;toast('Scooter bakımdan geçti, batarya doldu.')}else toast('Yeterli paran yok.');save();updateUI()}),150),0)})}
+function garage(){
+ openModal('SCOOTER GARAJI','Mevcut scooter: Şehir 125\nBatarya yükseltmesi (+%25 kapasite) — ₺450\nMotor yükseltmesi (daha hızlı ivmelenme) — ₺650\nBakım ve şarj — ₺90','BATARYA ₺450',()=>{
+  if(owned===0&&money>=450){money-=450;owned=1;toast('Batarya yükseltmesi takıldı.')}else toast(owned?'Batarya yükseltmesi zaten takılı.':'Yeterli paran yok.');
+  save();updateUI();
+  openModal('GARAJ','Motor yükseltmesi — ₺650','MOTOR ₺650',()=>{
+   if(owned<2&&money>=650){money-=650;owned=2;toast('Motor yükseltmesi takıldı.')}else toast('Yetersiz bakiye veya yükseltme zaten takılı.');
+   save();updateUI();
+   openModal('GARAJ','Bakım ve şarj: ₺90. Batarya tamamen dolar.','BAKIM YAP',()=>{
+    if(money>=90){money-=90;battery=100;toast('Scooter bakımdan geçti, batarya doldu.')}else toast('Yeterli paran yok.');
+    save();updateUI();
+   });
+  });
+ });
+}
 $('#garage').onclick=garage;
 $('#camera').onclick=()=>{firstPerson=!firstPerson;toast(firstPerson?'Birinci şahıs kamera':'Takip kamerası')};
 function bind(id,on,off){const e=$(id);e.addEventListener('pointerdown',v=>{v.preventDefault();on();e.setPointerCapture(v.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(k=>e.addEventListener(k,off))}
