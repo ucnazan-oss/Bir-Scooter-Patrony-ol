@@ -20,7 +20,7 @@
 <div id="game"></div>
 <div id="top"><div id="brand" class="panel">BİR SCOOTER PATRONU OL</div><div id="stats" class="panel">NAKİT <b>₺<span id="money">850</span></b><br>BATARYA <b id="battery">100%</b><br>İTİBAR <b id="rating">4.8</b></div></div>
 <div id="mission" class="panel"><strong id="missionTitle">KADIKÖY'DE SERBEST SÜRÜŞ</strong><span id="missionText">Hamsi TAG çağrısı al, yolcunu güvenle hedefine ulaştır.</span></div>
-<div id="rightActions"><button class="mini" id="phone">HAMSI TAG</button><button class="mini" id="garage">GARAJ</button><button class="mini" id="camera">KAMERA</button></div>
+<div id="rightActions"><button class="mini" id="phone">HAMSI TAG</button><button class="mini" id="charge">ŞARJ</button><button class="mini" id="garage">GARAJ</button><button class="mini" id="camera">KAMERA</button></div>
 <div id="maptag" class="panel">İSTANBUL • KADIKÖY</div>
 <div id="speed" class="panel"><div><span id="kmh">0</span><small>KM/SA</small></div></div>
 <div id="controls"><div class="group"><button class="ctrl" id="left">SOL</button><button class="ctrl" id="right">SAĞ</button></div><div class="group"><button class="ctrl brake" id="brake">FREN</button><button class="ctrl gas" id="gas">GAZ</button></div></div>
@@ -43,14 +43,26 @@ for(let k=-5;k<=5;k++){let v=k*block;box(roadW,.12,520,M.asphalt,v,-.12,0);box(5
  for(let t=-245;t<250;t+=12){box(.13,.025,5,M.line,v,.0,t);box(5,.025,.13,M.line,t,.0,v)}}
 const palette=[0xcdb79e,0xb8c6c1,0xd9d1c0,0xaeb9c8,0xc7a38d,0xe0d8c8,0xb7b09f];
 const buildings=[];
-for(let x=-209;x<=209;x+=block)for(let z=-209;z<=209;z+=block){
- const w=14+Math.random()*7,d=14+Math.random()*7,h=10+Math.random()*24,c=palette[Math.floor(Math.random()*palette.length)];
+for(let x=-171;x<=171;x+=block)for(let z=-171;z<=171;z+=block){
+ if(x>130&&z>130)continue;
+ const w=12.5+Math.random()*3,d=12.5+Math.random()*3,h=10+Math.random()*24,c=palette[Math.floor(Math.random()*palette.length)];
  const b=box(w,h,d,mat(c),x,h/2-.2,z);box(w+.4,.35,d+.4,mat(0x554d47),x,h+.02,z);buildings.push(b);
  const floors=Math.floor(h/3);for(let f=0;f<floors;f++)for(let xx=-w/2+1.8;xx<w/2-1;xx+=3.2){box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z+d/2+.05);box(1.15,1.35,.08,M.glass,x+xx,1.8+f*3,z-d/2-.05)}
 }
 for(let k=-5;k<=5;k++)for(let t=-230;t<=230;t+=18){for(const s of [-1,1]){let x=k*block+s*12,z=t;if(Math.random()<.22)continue;cyl(.2,.28,2.6,mat(0x75543b),x,1.25,z);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.65,7,6),mat(0x3c704d));crown.position.set(x,3.1,z);scene.add(crown)}}
 function sign(text,x,z){const g=new THREE.Group();box(8,1.2,.25,mat(0x183c43),0,0,0,g);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const c=canvas.getContext('2d');c.fillStyle='#e8c37a';c.font='bold 48px Arial';c.textAlign='center';c.fillText(text,256,82);const tex=new THREE.CanvasTexture(canvas);const m=new THREE.Mesh(new THREE.PlaneGeometry(7.8,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true}));m.position.z=.14;g.add(m);g.position.set(x,7,z);scene.add(g)}
-sign('KADIKÖY ÇARŞI',-38,-19);sign('MODA SAHİLİ',76,57);sign('BAHariye',0,95);
+sign('KADIKÖY ÇARŞI',-38,-19);sign('MODA SAHİLİ',76,57);sign('BAHARIYE',0,95);
+const stadiumPosition=new THREE.Vector3(203,0,203);
+const stadium=new THREE.Group();stadium.position.copy(stadiumPosition);scene.add(stadium);
+box(38,.25,28,mat(0x30383e),0,.12,0,stadium);
+box(25,.22,15,mat(0x317b45),0,.28,0,stadium);
+box(37,4.2,5.2,mat(0x7b858b),0,2.25,-11.5,stadium);box(37,4.2,5.2,mat(0x7b858b),0,2.25,11.5,stadium);
+box(5,4.2,18,mat(0x66727a),-16,2.25,0,stadium);box(5,4.2,18,mat(0x66727a),16,2.25,0,stadium);
+for(const x of [-12.4,12.4]){box(.12,2.2,.12,M.white,x,1.45,0,stadium);box(2.2,.12,.12,M.white,x+(x<0?1.1:-1.1),2.5,0,stadium)}
+box(.12,.02,14,M.white,0,.42,0,stadium);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.38,10,8),mat(0xf2eee4));ball.position.set(0,.72,0);stadium.add(ball);
+for(let i=0;i<24;i++){const fan=new THREE.Mesh(new THREE.SphereGeometry(.22,6,5),mat([0x101c29,0xd64c3d,0xf1d6a0,0x2f7190][i%4]));fan.position.set(-15+(i%12)*2.7,4.1,(i<12?-12.7:12.7));stadium.add(fan)}
+sign('KADIKÖY STADYUMU',203,180);
 const scooter=new THREE.Group();scene.add(scooter);
 const body=new THREE.Group();scooter.add(body);
 function wheel(z){const w=new THREE.Mesh(new THREE.TorusGeometry(.43,.13,9,18),M.rubber);w.rotation.y=Math.PI/2;w.position.set(0,.48,z);body.add(w);cyl(.22,.22,.2,M.metal,0,.48,z,body);return w}
@@ -68,7 +80,15 @@ function makeMarker(pos,color){const g=new THREE.Group();cyl(.65,.65,.14,mat(col
 function updateUI(){$('#money').textContent=money;$('#battery').textContent=Math.round(battery)+'%';$('#rating').textContent=rating.toFixed(1);$('#kmh').textContent=Math.round(speed*3.6)}
 function openModal(title,text,action,fn){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalAction').textContent=action;$('#modalAction').onclick=()=>{ $('#modal').style.display='none';fn()};$('#modal').style.display='flex'}
 $('#closeModal').onclick=()=>$('#modal').style.display='none';
-function callRide(){if(mission!=='idle'){toast('Önce aktif yolculuğu tamamla.');return}pickup=point();destination=point();fare=Math.round(75+pickup.distanceTo(destination)*1.15);if(matchDay)fare=Math.round(fare*1.35);openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.\\nTahmini ücret: ₺'+fare+'\\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{mission='pickup';marker=makeMarker(pickup,0xffc342);$('#missionTitle').textContent='YOLCUYU AL';$('#missionText').textContent='Sarı işarete ulaş. Güvenli sürüş yap!';toast('Çağrı kabul edildi.')})}
+function callRide(){
+ if(mission!=='idle'){toast('Önce aktif yolculuğu tamamla.');return}
+ pickup=point();destination=matchDay?stadiumPosition.clone():point();
+ fare=Math.round(75+pickup.distanceTo(destination)*1.15);if(matchDay)fare=Math.round(fare*1.35);
+ const eventText=matchDay?'\\nMAÇ GÜNÜ ÖZELİ: Yolcuyu stadyuma götür.':'';
+ openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.'+eventText+'\\nTahmini ücret: ₺'+fare+'\\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{
+  mission='pickup';marker=makeMarker(pickup,0xffc342);$('#missionTitle').textContent='YOLCUYU AL';$('#missionText').textContent='Sarı işarete ulaş. Güvenli sürüş yap!';toast('Çağrı kabul edildi.');
+ });
+}
 $('#phone').onclick=callRide;
 function garage(){
  openModal('SCOOTER GARAJI','Mevcut scooter: Şehir 125\nBatarya yükseltmesi (+%25 kapasite) — ₺450\nMotor yükseltmesi (daha hızlı ivmelenme) — ₺650\nBakım ve şarj — ₺90','BATARYA ₺450',()=>{
@@ -88,7 +108,33 @@ $('#garage').onclick=garage;
 $('#camera').onclick=()=>{firstPerson=!firstPerson;toast(firstPerson?'Birinci şahıs kamera':'Takip kamerası')};
 function bind(id,on,off){const e=$(id);e.addEventListener('pointerdown',v=>{v.preventDefault();on();e.setPointerCapture(v.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(k=>e.addEventListener(k,off))}
 bind('#gas',()=>throttle=true,()=>throttle=false);bind('#brake',()=>braking=true,()=>braking=false);bind('#left',()=>steer=-1,()=>{if(steer===-1)steer=0});bind('#right',()=>steer=1,()=>{if(steer===1)steer=0});
-const traffic=[];for(let i=0;i<18;i++){const car=new THREE.Group();const colors=[0x9b342e,0x315d83,0xd6d0c1,0x34383d,0x9d854c];box(1.7,.7,3,mat(colors[i%colors.length]),0,.65,0,car);box(1.35,.58,1.4,M.glass,0,1.2,-.05,car);car.position.set(i%2?9:-9,0,-210+i*24);scene.add(car);traffic.push(car)}
+const traffic=[];
+for(let i=0;i<18;i++){
+ const car=new THREE.Group(),colors=[0x9b342e,0x315d83,0xd6d0c1,0x34383d,0x9d854c];
+ box(1.7,.7,3,mat(colors[i%colors.length]),0,.65,0,car);box(1.35,.58,1.4,M.glass,0,1.2,-.05,car);
+ car.position.set(i%2?4.7:-4.7,0,-210+Math.floor(i/2)*48);car.userData.direction=i%2?-1:1;scene.add(car);traffic.push(car);
+}
+const chargingStations=[];
+for(const [x,z] of [[12,12],[-102,12],[88,-102],[164,-26]]){
+ const station=new THREE.Group();box(.95,1.45,.72,mat(0x176d78),0,.74,0,station);box(.72,.22,.74,mat(0xe3edf0),0,1.5,0,station);box(.28,.28,.08,mat(0x77efbd),0,1.12,.4,station);
+ station.position.set(x,0,z);scene.add(station);chargingStations.push(new THREE.Vector3(x,0,z));
+}
+$('#charge').onclick=()=>{
+ const nearest=chargingStations.reduce((best,p)=>{const d=scooter.position.distanceTo(p);return d<best.d?{p,d}:best},{p:null,d:Infinity});
+ if(nearest.d>8){toast('Şarj için mavi istasyonlardan birine yaklaş.');return}
+ if(battery>=100){toast('Batarya zaten dolu.');return}
+ if(money<35){toast('Şarj için ₺35 gerekiyor.');return}
+ money-=35;battery=Math.min(100,battery+35);save();updateUI();toast('Şarj tamamlandı: +35 batarya.');
+};
+const pedestrians=[];
+for(let i=0;i<22;i++){
+ const person=new THREE.Group(),shirt=mat([0x244e64,0x9a4b3c,0x3f604b,0xb0a080,0x555b72][i%5]);
+ cyl(.22,.25,.78,shirt,0,1.02,0,person,8);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0xc69a78));head.position.y=1.57;person.add(head);
+ cyl(.09,.1,.52,mat(0x242b33),-.12,.36,0,person,7);cyl(.09,.1,.52,mat(0x242b33),.12,.36,0,person,7);
+ const roadIndex=(i*3)%11,side=i%2===0?-1:1;person.position.set(roadIndex*block+side*11.15,0,-210+Math.random()*420);
+ person.userData.walkDir=i%3===0?-1:1;person.rotation.y=person.userData.walkDir>0?0:Math.PI;scene.add(person);pedestrians.push(person);
+}
 const clock=new THREE.Clock();let elapsed=0;
 function finish(){if(marker)scene.remove(marker);marker=null;mission='idle';money+=fare;battery=Math.max(0,battery-8);rating=Math.min(5,rating+.03);$('#missionTitle').textContent='YOLCULUK TAMAMLANDI';$('#missionText').textContent='Yolcu güvenle ulaştı. ₺'+fare+' kazandın. Yeni çağrı alabilirsin.';toast('Yolculuk tamamlandı: +₺'+fare);save();setTimeout(()=>{if(mission==='idle'){$('#missionTitle').textContent='KADIKÖY SERBEST SÜRÜŞ';$('#missionText').textContent='Yeni Hamsi TAG çağrısı bekleniyor.'}},3500)}
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;day+=dt;
@@ -100,7 +146,8 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(firstPerson){camera.position.copy(scooter.position).add(new THREE.Vector3(0,1.55,0)).addScaledVector(forward,.35);camera.lookAt(camera.position.clone().addScaledVector(forward,9))}
  else{const desired=scooter.position.clone().add(new THREE.Vector3(-forward.x*8,4.7,-forward.z*8));camera.position.lerp(desired,.11);camera.lookAt(scooter.position.clone().add(new THREE.Vector3(0,1,0)))}
  if(marker){marker.rotation.y+=dt*1.4;if(scooter.position.distanceTo(marker.position)<4){if(mission==='pickup'){scene.remove(marker);marker=makeMarker(destination,0x4cdda2);mission='dropoff';$('#missionTitle').textContent='YOLCUYU HEDEFE GÖTÜR';$('#missionText').textContent='Yolcu arkanda. Yeşil hedefe ilerle.';toast('Yolcu alındı! Hedefe doğru sür.')}else if(mission==='dropoff')finish()}}
- traffic.forEach((c,i)=>{c.position.z+=Math.sin(elapsed*.5+i)*.012});
+ traffic.forEach(c=>{c.position.z+=c.userData.direction*5.5*dt;if(c.position.z>225)c.position.z=-225;if(c.position.z< -225)c.position.z=225});
+ pedestrians.forEach(p=>{p.position.z+=p.userData.walkDir*1.05*dt;if(p.position.z>225)p.position.z=-225;if(p.position.z< -225)p.position.z=225});
  const daylight=.78+Math.sin(day*.025)*.17;scene.background.setRGB(.48*daylight,.65*daylight,.72*daylight);sun.intensity=1.7+daylight*.6;
  if(day>100){day=0;matchDay=!matchDay;$('#maptag').textContent=matchDay?'MAÇ GÜNÜ • STADYUM HATTI':'İSTANBUL • KADIKÖY';if(matchDay)toast('Maç günü! Hamsi TAG ücretleri arttı.')}
  updateUI();renderer.render(scene,camera)}
