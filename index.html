@@ -91,10 +91,10 @@ function callRide(){
 }
 $('#phone').onclick=callRide;
 function garage(){
- openModal('SCOOTER GARAJI',\`Mevcut scooter: Şehir 125
+ openModal('SCOOTER GARAJI',`Mevcut scooter: Şehir 125
 Batarya yükseltmesi (+%25 kapasite) — ₺450
 Motor yükseltmesi (daha hızlı ivmelenme) — ₺650
-Bakım ve şarj — ₺90\`,'BATARYA ₺450',()=>{
+Bakım ve şarj — ₺90`,'BATARYA ₺450',()=>{
   if(owned===0&&money>=450){money-=450;owned=1;toast('Batarya yükseltmesi takıldı.')}else toast(owned?'Batarya yükseltmesi zaten takılı.':'Yeterli paran yok.');
   save();updateUI();
   openModal('GARAJ','Motor yükseltmesi — ₺650','MOTOR ₺650',()=>{
