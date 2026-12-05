@@ -84,14 +84,17 @@ function callRide(){
  if(mission!=='idle'){toast('Önce aktif yolculuğu tamamla.');return}
  pickup=point();destination=matchDay?stadiumPosition.clone():point();
  fare=Math.round(75+pickup.distanceTo(destination)*1.15);if(matchDay)fare=Math.round(fare*1.35);
- const eventText=matchDay?'\\nMAÇ GÜNÜ ÖZELİ: Yolcuyu stadyuma götür.':'';
- openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.'+eventText+'\\nTahmini ücret: ₺'+fare+'\\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{
+ const eventText=matchDay?'\nMAÇ GÜNÜ ÖZELİ: Yolcuyu stadyuma götür.':'';
+ openModal('YENİ HAMSI TAG ÇAĞRISI','Kadıköy sokaklarında bir yolcu seni bekliyor.'+eventText+'\nTahmini ücret: ₺'+fare+'\nÖnce sarı noktadan yolcuyu al, sonra yeşil hedefe git.','ÇAĞRIYI KABUL ET',()=>{
   mission='pickup';marker=makeMarker(pickup,0xffc342);$('#missionTitle').textContent='YOLCUYU AL';$('#missionText').textContent='Sarı işarete ulaş. Güvenli sürüş yap!';toast('Çağrı kabul edildi.');
  });
 }
 $('#phone').onclick=callRide;
 function garage(){
- openModal('SCOOTER GARAJI','Mevcut scooter: Şehir 125\nBatarya yükseltmesi (+%25 kapasite) — ₺450\nMotor yükseltmesi (daha hızlı ivmelenme) — ₺650\nBakım ve şarj — ₺90','BATARYA ₺450',()=>{
+ openModal('SCOOTER GARAJI',\`Mevcut scooter: Şehir 125
+Batarya yükseltmesi (+%25 kapasite) — ₺450
+Motor yükseltmesi (daha hızlı ivmelenme) — ₺650
+Bakım ve şarj — ₺90\`,'BATARYA ₺450',()=>{
   if(owned===0&&money>=450){money-=450;owned=1;toast('Batarya yükseltmesi takıldı.')}else toast(owned?'Batarya yükseltmesi zaten takılı.':'Yeterli paran yok.');
   save();updateUI();
   openModal('GARAJ','Motor yükseltmesi — ₺650','MOTOR ₺650',()=>{
