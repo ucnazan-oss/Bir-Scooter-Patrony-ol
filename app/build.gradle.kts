@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.ucnazan.scooterboss"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.ucnazan.scooterboss"
